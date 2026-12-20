@@ -1471,3 +1471,9 @@ Metablock enthält jetzt dauerhaft:
 `findAnchor` / `attachButton`: Zwei Reel-Renderer in Chromium, der erste außerhalb des Viewports. Vorher scheiterte `python tests/test-shorts.py` mit „viewport ratio 0“. Der Button sitzt auf Shorts jetzt fest im Viewport am body. `getVideoId` bevorzugt die Shorts-Pfad-ID. Der SPA-Wechsel zu /watch wird auch bei gleicher ID erkannt.
 
 Nachher: `python tests/test-shorts.py` → PASS: Shorts viewport, player IDs, SPA watch bar (Exit 0). Simulierte Seite und Player-Antwort, geprüft wurden Klicks für rG1crGmYJiU und vE-cOL98DPk sowie genau ein Button zurück in der Watch-Leiste. `node tests/test-range-fallback.mjs` → 16 ok, 0 fehlgeschlagen (Exit 0). Syntaxprüfung, cmp und md5sum erfolgreich. YouTube-Zugriff am Proxy gesperrt (403), kein echter Download getestet.
+
+## v1.1.20 — Tonspur des Players und manuelle Auswahl
+
+Ausgehend von main (ac17ff9). Vorher lieferte renderPanel bei englischer Player-Spur und höherer deutscher Bitrate im Chromium-Test [18, None] (fest eingebetteter Ton). Jetzt wählt es DASH 134 und en.4. audioPicker prüft beim Klick erneut die Player-Spur. findRefreshStream gleicht Audio-itag und Spur-ID ab.
+
+`python tests/test-audio.py` (Playwright, simulierte Formate, Download-Aufruf abgefangen) → PASS: automatic, live change, manual, refresh, mismatch, progressive (Exit 0). Geprüft auch eindeutige Sprache, mehrdeutige Sprache, Original vor Standard und einzelne Spur. `node tests/test-range-fallback.mjs` → 16 ok, 0 fehlgeschlagen (Exit 0). Syntax, cmp und md5sum erfolgreich. Echte Player-API, verfügbare MP4-Spuren und hörbares Ergebnis noch am Gerät prüfen.
