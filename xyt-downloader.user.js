@@ -16,8 +16,8 @@
 // @run-at       document-idle
 // @noframes
 // @license      MIT
-// @downloadURL  https://update.greasyfork.org/scripts/589972/xYTDownloader.user.js
-// @updateURL    https://update.greasyfork.org/scripts/589972/xYTDownloader.meta.js
+// @downloadURL  https://raw.githubusercontent.com/wunewww/xYTDownloader-userscript/main/xyt-downloader.user.js
+// @updateURL    https://raw.githubusercontent.com/wunewww/xYTDownloader-userscript/main/xyt-downloader.user.js
 // ==/UserScript==
 
 // v1.0.99: Die Update-Adressen stehen jetzt DIREKT im Metablock. In v1.0.98
